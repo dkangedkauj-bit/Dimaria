@@ -38,3 +38,38 @@ def creer_video(photo, video_danse):
     video_finale = ajouter_filigrane(video_brute, "dimaria_resultat.mp4")
 
     return video_finale
+# ===== L'ÉCRAN DE DIMARIA-AI =====
+import gradio as gr
+
+ARRIERE_PLANS = [
+    "Rue d'Abidjan",
+    "Scène de concert",
+    "Plage",
+    "Salon moderne",
+    "Terrain de foot",
+    "Studio photo",
+]
+
+def traiter(photo, video_danse, arriere_plan):
+    if photo is None:
+        raise gr.Error("Ajoute d'abord la photo du personnage")
+    if video_danse is None:
+        raise gr.Error("Ajoute d'abord la vidéo de danse")
+    # Pour l'instant : on met le filigrane sur la vidéo
+    # Le modèle de danse + arrière-plan réaliste arrivent à l'étape suivante
+    return ajouter_filigrane(video_danse, "dimaria_resultat.mp4")
+
+ecran = gr.Interface(
+    fn=traiter,
+    inputs=[
+        gr.Image(type="filepath", label="1. Photo du personnage"),
+        gr.Video(label="2. Vidéo de danse"),
+        gr.Dropdown(choices=ARRIERE_PLANS, value="Rue d'Abidjan", label="3. Arrière-plan réaliste"),
+    ],
+    outputs=gr.Video(label="Ta vidéo Dimaria-ai"),
+    title="Dimaria-ai",
+    description="Envoie une photo + une vidéo de danse, Dimaria-ai fait danser ton personnage, pieds au sol, dans un décor réaliste.",
+)
+
+if __name__ == "__main__":
+    ecran.launch()
